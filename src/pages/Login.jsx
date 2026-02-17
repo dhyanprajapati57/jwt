@@ -5,8 +5,8 @@ import { loginUser } from "../reducer/authSlice";
 import { toast } from "react-toastify";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("dhyan@gmail.com");
+  const [password, setPassword] = useState("Test@123");
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -22,12 +22,16 @@ const Login = () => {
           password,
         }),
       );
+      console.log(loginUser)
       if (loginUser.fulfilled.match(result)) {
         toast.success("Login Success");
         navigate("/dashboard");
       }
+      if(loginUser.rejected.match(result)) {
+      toast.error('Invalid user name or password!');
+      }
     } catch (error) {
-      toast.success(error);
+      console.log(error)
     }
   };
 
@@ -40,15 +44,19 @@ const Login = () => {
           <input
             type="email"
             placeholder="Enter Email"
+            value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            autoComplete 
           />
 
           <input
             type="password"
+            value={password}
             placeholder="Enter Password"
             onChange={(e) => setPassword(e.target.value)}
             required
+            autoComplete 
           />
 
           <button type="submit" disabled={loading}>

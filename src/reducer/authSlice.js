@@ -6,20 +6,22 @@ export const loginUser = createAsyncThunk(
   async (data, { rejectWithValue }) => {
     try {
       const res = await api.post("auth/login", data);
+      localStorage.setItem("token", res.data.data.accessToken);
       return res.data;
     } catch (error) {
       return rejectWithValue(error.response?.data);
     }
-  }
+  },
 );
 
 const authSlice = createSlice({
   name: "auth",
   initialState: {
     user: null,
-    token: localStorage.getItem("token") || null, 
+    token: localStorage.getItem("token") || null,
     loading: false,
     error: null,
+    isLogin:false
   },
   reducers: {
     logout: (state) => {
@@ -36,7 +38,7 @@ const authSlice = createSlice({
       .addCase(loginUser.fulfilled, (state, action) => {
         state.loading = false;
         state.token = action.payload.accessToken;
-        localStorage.setItem("token", action.payload.accessToken);
+        state.isLogin = true
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.loading = false;
@@ -47,4 +49,3 @@ const authSlice = createSlice({
 
 export const { logout } = authSlice.actions;
 export default authSlice.reducer;
-
