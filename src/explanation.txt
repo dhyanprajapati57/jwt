@@ -1,0 +1,32 @@
+
+src
+│
+├── api
+│   ├── axiosInstance.js
+│   └── authApi.js
+│
+├── pages
+│   ├── Login.jsx
+│   ├── Dashboard.jsx
+│   └── Home.jsx
+│
+├── components
+│   ├── ProtectedRoute.jsx
+│   └── Navbar.jsx
+│
+├── hooks
+│   └── useAuth.js
+│
+├── utils
+│   └── token.js
+│
+├── App.jsx
+└── main.jsx
+
+
+in my deshboard page using get method list like aa :
+name:"";
+code:"";
+mobilecode:"";
+
+and one update button and one delelte button  for id 
