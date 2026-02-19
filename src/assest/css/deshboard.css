@@ -8,40 +8,57 @@
 
 .title {
   font-size: 32px;
-  margin-bottom: 5px;
+  margin-bottom: 8px;
 }
 
 .subtitle {
   margin-bottom: 30px;
+  opacity: 0.9;
 }
 
 .form-card {
   background: white;
   color: black;
-  padding: 25px;
-  border-radius: 12px;
-  max-width: 400px;
+  padding: 30px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 420px;
   margin-bottom: 40px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;   /* IMPORTANT */
+}
+
+.form-card form {
+  width: 100%;
 }
 
 .form-card input {
   width: 100%;
-  padding: 10px;
-  margin-bottom: 15px;
-  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 18px;
+  border-radius: 8px;
   border: 1px solid #ccc;
+  font-size: 14px;
+  box-sizing: border-box;  /* VERY IMPORTANT */
+  outline: none;
+  transition: 0.2s ease;
+}
+
+.form-card input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.2);
 }
 
 .add-btn {
   width: 100%;
-  padding: 10px;
+  padding: 12px;
   background: #667eea;
   border: none;
   color: white;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-weight: bold;
+  transition: 0.3s ease;
 }
 
 .add-btn:hover {
@@ -62,36 +79,42 @@
   background: white;
   color: black;
   padding: 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
 }
 
 .button-group {
   margin-top: 15px;
   display: flex;
   justify-content: space-between;
+  gap: 10px;
 }
 
 .update-btn {
-  padding: 6px 12px;
+  flex: 1;
+  padding: 8px 12px;
   background: #4ecdc4;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   color: white;
-}
-
-.delete-btn {
-  padding: 6px 12px;
-  background: #ff6b6b;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  color: white;
+  transition: 0.2s ease;
 }
 
 .update-btn:hover {
   background: #38b2ac;
+}
+
+.delete-btn {
+  flex: 1;
+  padding: 8px 12px;
+  background: #ff6b6b;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+  transition: 0.2s ease;
 }
 
 .delete-btn:hover {

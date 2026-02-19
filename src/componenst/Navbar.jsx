@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
-import { logoutUser } from "../api/authApi";
-import "../css/navbar.css";
+import { logoutUser } from "../service/authApi";
+import "../assest/css/app.css";
 const Navbar = () => {
   const handleLogout = async () => {
     try {

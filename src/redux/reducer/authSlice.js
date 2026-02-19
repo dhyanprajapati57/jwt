@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../api/axiosInstance";
+import api from "../../service/axiosInstance";
 
 export const loginUser = createAsyncThunk(
   "auth/loginUser",

@@ -1,12 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
+import Home from "./pages/Homepage";
+import Login from "./pages/Loginpage";
+import Dashboard from "./pages/Dashboardpage";
 import ProtectedRoute from "./componenst/ProtectedRoute";
-
-import "./css/deshboard.css";
-import "./css/login.css";
-import "./css/navbar.css";
+import "./assest/css/app.css"
 import { ToastContainer } from "react-toastify";
 
 function App() {

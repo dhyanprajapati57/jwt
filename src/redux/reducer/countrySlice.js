@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import api from "../api/axiosInstance";
-
+import api from "../../service/axiosInstance";
+//createAsyncThunk is provided by Redux Toolkit.
 export const fetchCountries = createAsyncThunk(
   "country/fetchCountries",
   async (_, { rejectWithValue }) => {
