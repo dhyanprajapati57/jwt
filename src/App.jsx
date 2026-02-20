@@ -1,38 +1,51 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/Homepage";
-import Login from "./pages/Loginpage";
-import Dashboard from "./pages/Dashboardpage";
+import { Suspense, lazy } from "react";
 import ProtectedRoute from "./componenst/ProtectedRoute";
-import "./assest/css/app.css"
 import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "./assest/css/app.css";
+
+const Home = lazy(() => import("./pages/Homepage"));
+const Login = lazy(() => import("./pages/Loginpage"));
+const Dashboard = lazy(() => import("./pages/Dashboardpage"));
 
 function App() {
   return (
     <>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/login" element={<Login />} />
-          <Route
-            path="/dashboard"
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
+        <Suspense
+          fallback={
+            <div
+              style={{
+                textAlign: "center",
+                marginTop: "120px",
+                fontSize: "20px",
+                fontWeight: "bold",
+              }}
+            >
+              Loading Page...
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/login" element={<Login />} />
+
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              }
+            />
+          </Routes>
+        </Suspense>
       </BrowserRouter>
+
       <ToastContainer
         position="top-right"
         autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick={false}
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
         theme="light"
       />
     </>
