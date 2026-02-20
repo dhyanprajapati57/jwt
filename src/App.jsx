@@ -4,7 +4,7 @@ import ProtectedRoute from "./componenst/ProtectedRoute";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./assest/css/app.css";
-
+//apply lazy loading
 const Home = lazy(() => import("./pages/Homepage"));
 const Login = lazy(() => import("./pages/Loginpage"));
 const Dashboard = lazy(() => import("./pages/Dashboardpage"));
